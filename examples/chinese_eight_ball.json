@@ -1,0 +1,163 @@
+{
+  "protocol": "casp/1.0",
+  "request_id": "demo-chinese_eight_ball",
+  "environment": {
+    "mode": "inline",
+    "id": "demo_ideal_table",
+    "revision": "0.1",
+    "table": {
+      "bed": {
+        "length_m": 2.54,
+        "width_m": 1.27
+      },
+      "pockets": [
+        {
+          "id": "TL",
+          "center_m": [
+            -1.27,
+            0.635
+          ],
+          "entry_width_m": 0.11
+        },
+        {
+          "id": "BL",
+          "center_m": [
+            -1.27,
+            -0.635
+          ],
+          "entry_width_m": 0.11
+        },
+        {
+          "id": "TM",
+          "center_m": [
+            0,
+            0.635
+          ],
+          "entry_width_m": 0.11
+        },
+        {
+          "id": "BM",
+          "center_m": [
+            0,
+            -0.635
+          ],
+          "entry_width_m": 0.11
+        },
+        {
+          "id": "TR",
+          "center_m": [
+            1.27,
+            0.635
+          ],
+          "entry_width_m": 0.11
+        },
+        {
+          "id": "BR",
+          "center_m": [
+            1.27,
+            -0.635
+          ],
+          "entry_width_m": 0.11
+        }
+      ]
+    },
+    "ball_model": {
+      "radius_m": 0.028575,
+      "mass_kg": 0.17
+    }
+  },
+  "balls": [
+    {
+      "id": "cue",
+      "kind": "cue",
+      "status": "on_table",
+      "pos_m": [
+        -0.7,
+        0
+      ]
+    },
+    {
+      "id": "b2",
+      "kind": "numbered",
+      "number": 2,
+      "status": "on_table",
+      "pos_m": [
+        -0.1,
+        0.15
+      ]
+    },
+    {
+      "id": "b4",
+      "kind": "numbered",
+      "number": 4,
+      "status": "on_table",
+      "pos_m": [
+        0.45,
+        0
+      ]
+    },
+    {
+      "id": "b11",
+      "kind": "numbered",
+      "number": 11,
+      "status": "on_table",
+      "pos_m": [
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "id": "b8",
+      "kind": "numbered",
+      "number": 8,
+      "status": "on_table",
+      "pos_m": [
+        0.75,
+        -0.23
+      ]
+    }
+  ],
+  "rules": {
+    "game": "chinese_eight_ball",
+    "profile": "cbsa.chinese_eight_ball",
+    "edition": "example-only"
+  },
+  "game_state": {
+    "match": {
+      "players": [
+        "p1",
+        "p2"
+      ],
+      "wins": {
+        "p1": 0,
+        "p2": 0
+      }
+    },
+    "current_player_id": "p1",
+    "shot_index": 4,
+    "stage": "normal",
+    "cue_ball_in_hand": {
+      "active": false,
+      "zone_id": null
+    },
+    "rule_state": {
+      "chinese_eight_ball": {
+        "table_open": false,
+        "groups": {
+          "p1": "solid",
+          "p2": "stripe"
+        },
+        "break_completed": true
+      }
+    },
+    "pending_decision": null
+  },
+  "decision": {
+    "kind": "shot",
+    "objective": "maximize_win_probability",
+    "limits": {
+      "time_ms": 1000
+    },
+    "random_seed": 12345
+  }
+}

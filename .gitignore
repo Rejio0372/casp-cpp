@@ -1,0 +1,11 @@
+build/
+out/
+*.exe
+*.obj
+*.o
+*.lib
+*.a
+*.pdb
+__pycache__/
+.DS_Store
+Thumbs.db

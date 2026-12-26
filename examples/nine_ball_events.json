@@ -1,0 +1,178 @@
+{
+  "protocol": "casp/1.0",
+  "request_id": "demo-nine-events",
+  "environment": {
+    "mode": "inline",
+    "id": "demo_ideal_table",
+    "revision": "0.1",
+    "table": {
+      "bed": {
+        "length_m": 2.54,
+        "width_m": 1.27
+      },
+      "pockets": [
+        {
+          "id": "TL",
+          "center_m": [
+            -1.27,
+            0.635
+          ],
+          "entry_width_m": 0.11
+        },
+        {
+          "id": "BL",
+          "center_m": [
+            -1.27,
+            -0.635
+          ],
+          "entry_width_m": 0.11
+        },
+        {
+          "id": "TM",
+          "center_m": [
+            0,
+            0.635
+          ],
+          "entry_width_m": 0.11
+        },
+        {
+          "id": "BM",
+          "center_m": [
+            0,
+            -0.635
+          ],
+          "entry_width_m": 0.11
+        },
+        {
+          "id": "TR",
+          "center_m": [
+            1.27,
+            0.635
+          ],
+          "entry_width_m": 0.11
+        },
+        {
+          "id": "BR",
+          "center_m": [
+            1.27,
+            -0.635
+          ],
+          "entry_width_m": 0.11
+        }
+      ]
+    },
+    "ball_model": {
+      "radius_m": 0.028575,
+      "mass_kg": 0.17
+    }
+  },
+  "balls": [
+    {
+      "id": "cue",
+      "kind": "cue",
+      "status": "on_table",
+      "pos_m": [
+        -0.7,
+        0
+      ]
+    },
+    {
+      "id": "b1",
+      "kind": "numbered",
+      "number": 1,
+      "status": "on_table",
+      "pos_m": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "b2",
+      "kind": "numbered",
+      "number": 2,
+      "status": "on_table",
+      "pos_m": [
+        0.4,
+        0.27
+      ]
+    },
+    {
+      "id": "b9",
+      "kind": "numbered",
+      "number": 9,
+      "status": "on_table",
+      "pos_m": [
+        0.78,
+        -0.3
+      ]
+    }
+  ],
+  "rules": {
+    "game": "nine_ball",
+    "profile": "wpa.nine_ball",
+    "edition": "example-only"
+  },
+  "game_state": {
+    "match": {
+      "players": [
+        "p1",
+        "p2"
+      ],
+      "wins": {
+        "p1": 0,
+        "p2": 0
+      }
+    },
+    "current_player_id": "p1",
+    "shot_index": 4,
+    "stage": "normal",
+    "cue_ball_in_hand": {
+      "active": false,
+      "zone_id": null
+    },
+    "rule_state": {
+      "nine_ball": {
+        "breaking_player_id": "p1",
+        "push_out_state": "unavailable",
+        "consecutive_fouls": {
+          "p1": 0,
+          "p2": 0
+        },
+        "third_foul_warning": {
+          "p1": false,
+          "p2": false
+        }
+      }
+    },
+    "pending_decision": null
+  },
+  "decision": {
+    "kind": "shot",
+    "objective": "maximize_win_probability",
+    "limits": {
+      "time_ms": 1000
+    },
+    "random_seed": 12345
+  },
+  "event_log": [
+    {
+      "time_s": 0,
+      "type": "cue_strike"
+    },
+    {
+      "time_s": 0.2,
+      "type": "ball_ball",
+      "a": "cue",
+      "b": "b1"
+    },
+    {
+      "time_s": 0.4,
+      "type": "ball_cushion",
+      "ball": "b1"
+    },
+    {
+      "time_s": 0.8,
+      "type": "shot_end"
+    }
+  ]
+}

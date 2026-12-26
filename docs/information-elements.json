@@ -1,0 +1,2464 @@
+{
+  "catalogue_version": "1.0",
+  "snapshot": "CASP v0.1.x information-engine scope",
+  "games": [
+    "nine_ball",
+    "chinese_eight_ball",
+    "snooker"
+  ],
+  "coverage_values": [
+    "implemented",
+    "partial",
+    "planned",
+    "external"
+  ],
+  "notes": [
+    "依赖为当前步骤DAG；上一杆派生依赖用@previous单列。",
+    "函数查询的源球/目标球/袋口等参数不是新增台面事实。",
+    "root表示本步骤的外部输入，不表示永远无法由更早历史计算。",
+    "partial按整个要素定义评定，避免把局部实现夸为完整实现。",
+    "D是实际证据，P是预测；禁止用P冒充D。"
+  ],
+  "elements": [
+    {
+      "id": "R1",
+      "label": "规则版本与正文",
+      "layer": "R",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "项目、发布机构、版本、生效日期、批准的赛事附则及可解析规范正文。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "rule_profile",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::parse_state"
+        ],
+        "note": "仅保存game/profile/edition，尚无按版本加载规范的规则引擎。"
+      }
+    },
+    {
+      "id": "R2",
+      "label": "规则策略",
+      "layer": "R",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "首碰、碰库、同时接触、入袋、置球、计分、输局和计数策略的可执行定义。",
+      "kind": "derived",
+      "dependencies": [
+        "R1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "policy",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "R3",
+      "label": "赛制配置",
+      "layer": "R",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "局盘场结构、开球顺序、计时、延时与赛事选项；须由赛事明确给定。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "rule_profile",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "H1",
+      "label": "球身份与生命周期",
+      "layer": "H",
+      "source": "由初始权威登记及此前历史重放提供，见temporal_dependencies。",
+      "definition": "稳定ID、号码/颜色/类别、在台/入袋/离台/手中/暂移/待复位状态及原因；不得靠坐标缺失猜测。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [
+        "D2.9@previous",
+        "C13@previous"
+      ],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::parse_state"
+        ],
+        "note": "解析ID/号码/颜色/五类状态；无完整球目录和unknown生命周期。"
+      }
+    },
+    {
+      "id": "H2",
+      "label": "比赛身份与比分",
+      "layer": "H",
+      "source": "由初始权威登记及此前历史重放提供，见temporal_dependencies。",
+      "definition": "选手、局盘场ID、局分、局内得分、单杆分、开球归属等分层状态。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [
+        "C8@previous",
+        "C12@previous"
+      ],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "points,racks",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::parse_state"
+        ],
+        "note": "校验两个玩家及当前玩家，未维护完整比分/赛制。"
+      }
+    },
+    {
+      "id": "H3",
+      "label": "当前轮次与阶段",
+      "layer": "H",
+      "source": "由初始权威登记及此前历史重放提供，见temporal_dependencies。",
+      "definition": "当前行动者、击球者、开球/普通/处理中/待选择/待裁定/待复位/结束阶段。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [
+        "C11@previous",
+        "C13@previous"
+      ],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::parse_state"
+        ],
+        "note": "读取stage和pending_decision；无可执行会话状态机。"
+      }
+    },
+    {
+      "id": "H4",
+      "label": "中式分组与制胜资格",
+      "layer": "H",
+      "source": "由初始权威登记及此前历史重放提供，见temporal_dependencies。",
+      "definition": "是否开放、双方球组和杆前打制胜球资格；不能靠同杆入袋先后解锁。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [
+        "C6@previous",
+        "C11@previous"
+      ],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "none",
+      "games": [
+        "chinese_eight_ball"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::legal_target"
+        ],
+        "note": "使用开放/分组及剩余本组球做初筛，完整版本条件未实现。"
+      }
+    },
+    {
+      "id": "H5",
+      "label": "斯诺克红彩阶段",
+      "layer": "H",
+      "source": "由初始权威登记及此前历史重放提供，见temporal_dependencies。",
+      "definition": "红球、红后彩球、最后红后待彩球、清彩顺序、最后黑球及重置黑球。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [
+        "C6@previous",
+        "C11@previous"
+      ],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "none",
+      "games": [
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::legal_target"
+        ],
+        "note": "识别red/color_choice/有序彩球标签，无完整最后红后和重打阶段。"
+      }
+    },
+    {
+      "id": "H6",
+      "label": "特殊权利",
+      "layer": "H",
+      "source": "由初始权威登记及此前历史重放提供，见temporal_dependencies。",
+      "definition": "手中球及区域、推球窗口、自由球资格、请对手再打或要求恢复的权利。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [
+        "C11@previous"
+      ],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::parse_state"
+        ],
+        "note": "读取手中球/推球/自由球相关字段，完整权利与选择未实现。"
+      }
+    },
+    {
+      "id": "H7",
+      "label": "计数与警告",
+      "layer": "H",
+      "source": "由初始权威登记及此前历史重放提供，见temporal_dependencies。",
+      "definition": "按球员、规则类别、局和恢复链分别记录计数、阈值、连续性、重置及警告是否有效发出。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [
+        "C8@previous",
+        "E1@previous"
+      ],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "count",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::parse_state"
+        ],
+        "note": "接受部分计数对象，不计算和更新警告链。"
+      }
+    },
+    {
+      "id": "H8",
+      "label": "恢复检查点",
+      "layer": "H",
+      "source": "由初始权威登记及此前历史重放提供，见temporal_dependencies。",
+      "definition": "杆前物理快照、当时阶段、原位置ID、重打链及恢复依据；恢复不整体回滚历史。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [
+        "D1.5@previous",
+        "C11@previous"
+      ],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "H9",
+      "label": "待处理选择与行政事项",
+      "layer": "H",
+      "source": "由初始权威登记及此前历史重放提供，见temporal_dependencies。",
+      "definition": "谁有何种选择、已锁定的选择、哪些球待复位、复位是否完成及阻塞项。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [
+        "C10@previous",
+        "C11@previous"
+      ],
+      "context_dependencies": [],
+      "data_type": "choice_set",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "仅检查pending_decision是否为空，无选择执行/复位管理。"
+      }
+    },
+    {
+      "id": "H10",
+      "label": "权威时钟",
+      "layer": "H",
+      "source": "由初始权威登记及此前历史重放提供，见temporal_dependencies。",
+      "definition": "计时起点、截止时间、暂停/恢复、剩余时长与已用延时。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "H11",
+      "label": "裁决程序状态",
+      "layer": "H",
+      "source": "由初始权威登记及此前历史重放提供，见temporal_dependencies。",
+      "definition": "违规是否及时提出、是否宣判、更正/申诉窗口、让局或弃权状态。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [
+        "E2@previous",
+        "E4@previous"
+      ],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "A1",
+      "label": "预期击球动作",
+      "layer": "A",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "球杆、方位角、抬杆角、触球前杆速、局部皮头偏移及执行时刻；不等于实际执行值。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "command",
+      "units": "rad,m/s,ball_radius,s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "A2",
+      "label": "正式宣告",
+      "layer": "A",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "推球、彩球/自由球提名、适用版本下的叫球叫袋；含提交、确认与有效范围。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "command",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "A3",
+      "label": "选手程序选择",
+      "layer": "A",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "接受台面、交回、恢复重打、重开及有明确作用域的认输等选择。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "command",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "E1",
+      "label": "裁判事实确认",
+      "layer": "E",
+      "source": "观测/模拟器/裁判提供的实际证据，不能用预测代替。",
+      "definition": "贴球/贴库、所打球确认等外部有效宣告；须与物理接触事实分开。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "external",
+        "code_refs": [],
+        "note": "需要外部观测/模拟器/裁判提供；CASP未接入完整来源。"
+      }
+    },
+    {
+      "id": "E2",
+      "label": "裁判主观判断",
+      "layer": "E",
+      "source": "观测/模拟器/裁判提供的实际证据，不能用预测代替。",
+      "definition": "努力程度、故意性、僵局、行为处罚和干扰程度，不能由球心轨迹唯一推出。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "external",
+        "code_refs": [],
+        "note": "需要外部观测/模拟器/裁判提供；CASP未接入完整来源。"
+      }
+    },
+    {
+      "id": "E3",
+      "label": "外部及人体器材事件",
+      "layer": "E",
+      "source": "观测/模拟器/裁判提供的实际证据，不能用预测代替。",
+      "definition": "衣物/身体/杆架触球、脚接地、非击球方行为、取放清洁、外界干扰及责任主体。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "event_stream",
+      "units": "s,m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "external",
+        "code_refs": [],
+        "note": "需要外部观测/模拟器/裁判提供；CASP未接入完整来源。"
+      }
+    },
+    {
+      "id": "E4",
+      "label": "行政操作与更正",
+      "layer": "E",
+      "source": "观测/模拟器/裁判提供的实际证据，不能用预测代替。",
+      "definition": "实际复位、恢复、暂停、更正、判局判场；时间戳与操作者必须可追溯。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "event_stream",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "external",
+        "code_refs": [],
+        "note": "需要外部观测/模拟器/裁判提供；CASP未接入完整来源。"
+      }
+    },
+    {
+      "id": "U1",
+      "label": "观测与跟踪不确定性",
+      "layer": "U",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "位置/时间误差、遮挡、身份跟踪中断、未知与未采集的原因及估计方法。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "distribution",
+      "units": "m,s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "external",
+        "code_refs": [],
+        "note": "需要外部观测/模拟器/裁判提供；CASP未接入完整来源。"
+      }
+    },
+    {
+      "id": "U2",
+      "label": "参数与执行误差",
+      "layer": "U",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "物理参数估计和执行扰动分布；不能凭空填写成功概率。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "distribution",
+      "units": "model_specific",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "external",
+        "code_refs": [],
+        "note": "需要外部观测/模拟器/裁判提供；CASP未接入完整来源。"
+      }
+    },
+    {
+      "id": "U3",
+      "label": "证据与访问权限",
+      "layer": "U",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "事实/预测/裁判声明的来源、采样时间、模型版本、观测权限和记录覆盖范围。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "provenance",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::geometry"
+        ],
+        "note": "有geometric_centerline_only和不完整裁判标记，无完整证据/权限模型。"
+      }
+    },
+    {
+      "id": "S1.1",
+      "label": "坐标与单位",
+      "layer": "S1",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "原点、轴向、手性、角度方向、台面基准、单位和快照时间。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "coordinate_frame",
+      "units": "m,s,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "README.md"
+        ],
+        "note": "米与弧度；二维中心原点、X沿长边，尚无显式坐标元数据。"
+      }
+    },
+    {
+      "id": "S1.2",
+      "label": "各球空间快照",
+      "layer": "S1",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "以球ID索引的三维球心和必要姿态；静止应确认平移与旋转，身份由H1提供，坐标本身是观测根输入。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [
+        "H1"
+      ],
+      "data_type": "ball_snapshot",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "include/casp/core.hpp::Vec2"
+        ],
+        "note": "只提供确定二维在台球心；三维/姿态未实现。"
+      }
+    },
+    {
+      "id": "S1.3",
+      "label": "球几何与惯性",
+      "layer": "S1",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "每球半径、球形偏差、质量与转动惯量；不默认所有球都相同。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "physics_parameters",
+      "units": "m,kg,kg*m^2",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "include/casp/core.hpp::Table"
+        ],
+        "note": "仅全局统一半径；质量/惯性未参与计算。"
+      }
+    },
+    {
+      "id": "S1.4",
+      "label": "球台实体几何",
+      "layer": "S1",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "台面、库鼻、库顶、库边、袋角等三维表面与物理实体分类。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "geometry",
+      "units": "m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::wall_hit"
+        ],
+        "note": "完整矩形库边近似，不含袋口缺口和三维表面。"
+      }
+    },
+    {
+      "id": "S1.5",
+      "label": "袋口与袋内几何",
+      "layer": "S1",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "袋口/袋喉/袋台、入袋区域、支撑与已入袋球占位，不能只用袋心点替代。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "geometry",
+      "units": "m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "include/casp/core.hpp::Pocket"
+        ],
+        "note": "解析袋心与宽度，但候选只使用袋心，未计算袋口接受域。"
+      }
+    },
+    {
+      "id": "S1.6",
+      "label": "标线与点位",
+      "layer": "S1",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "开球线、纵轴、置球点、彩球点、D区的几何，不预先混入规则意义。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "geometry",
+      "units": "m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S1.7",
+      "label": "物理模型",
+      "layer": "S1",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "算法版本、球间与球布球库摩擦、恢复、旋转衰减、重力和袋口捕获模型。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "physics_parameters",
+      "units": "model_specific",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S1.8",
+      "label": "杆与执行器模型",
+      "layer": "S1",
+      "source": "选定规则、配置、传感、执行契约或AI明确提交的外部根输入。",
+      "definition": "杆头/杆身/架杆几何、可用器材、触球模型、可实现速度仰角击点和误差。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "actuator_model",
+      "units": "m,kg,m/s,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S2.1",
+      "label": "距离方向与间隙",
+      "layer": "S2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "球对和球到边界的球心距离、表面间隙、相对方向。",
+      "kind": "derived",
+      "dependencies": [
+        "S1.2",
+        "S1.3",
+        "S1.4",
+        "S1.5"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "fact_relation",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::geometry"
+        ],
+        "note": "已算球对距离和表面间隙；未覆盖所有实体距离。"
+      }
+    },
+    {
+      "id": "S2.2",
+      "label": "物理接触关系",
+      "layer": "S2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "球球/球库/袋角接触、法线与接触点；公开容差，物理确认不同于E1。",
+      "kind": "derived",
+      "dependencies": [
+        "S1.2",
+        "S1.3",
+        "S1.4",
+        "S1.5",
+        "U1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "fact_relation",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::geometry"
+        ],
+        "note": "只输出理想球对touching；不代表裁判贴球确认。"
+      }
+    },
+    {
+      "id": "S2.3",
+      "label": "区域和压线关系",
+      "layer": "S2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "球心、球体与线/区域的不同几何关系，规则选择相应谓词。",
+      "kind": "derived",
+      "dependencies": [
+        "S1.2",
+        "S1.3",
+        "S1.6"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "fact_relation",
+      "units": "m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S2.4",
+      "label": "有限半径扫掠通道",
+      "layer": "S2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "指定球沿指定线段/射线移动的净空、首次可能碰到的实体。",
+      "kind": "derived",
+      "dependencies": [
+        "S1.2",
+        "S1.3",
+        "S1.4",
+        "S1.5"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "fact_relation",
+      "units": "m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::segment_clear"
+        ],
+        "note": "内部等半径二维球障碍通道检查；不是通用三维扫掠查询。"
+      }
+    },
+    {
+      "id": "S2.5",
+      "label": "首碰角域",
+      "layer": "S2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "指定源球直线首次撞到目标球的角区间、被挡区间和阻挡者；考虑所有在台球和边界。",
+      "kind": "derived",
+      "dependencies": [
+        "S1.2",
+        "S1.3",
+        "S1.4"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "angle_interval_set",
+      "units": "rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::line_of_first_contact"
+        ],
+        "note": "实现理想等半径球与矩形边界的角区间；无不确定性和袋口缺口。"
+      }
+    },
+    {
+      "id": "S2.6",
+      "label": "三类可击性",
+      "layer": "S2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "能擦到任意部分、能中央满球击中、左右极边可击须分别输出。",
+      "kind": "derived",
+      "dependencies": [
+        "S1.2",
+        "S1.3",
+        "S1.4"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "fact_relation",
+      "units": "rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S2.7",
+      "label": "几何入袋方向域",
+      "layer": "S2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "目标球对袋口的直达方向集合、入口角、净空；不承诺最终落袋。",
+      "kind": "derived",
+      "dependencies": [
+        "S1.2",
+        "S1.3",
+        "S1.4",
+        "S1.5"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "direction_domain",
+      "units": "rad,m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S2.8",
+      "label": "幽灵球与切角",
+      "layer": "S2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "给定目标出射方向的理想接触法线、幽灵球球心和入射切角；注明无旋转等近似。",
+      "kind": "derived",
+      "dependencies": [
+        "S1.2",
+        "S1.3"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "mapping",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::geometry"
+        ],
+        "note": "仅袋心出射方向的幽灵球和切角。"
+      }
+    },
+    {
+      "id": "S2.9",
+      "label": "几何可放球集合",
+      "layer": "S2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "指定区域内无重叠位置、点位占用，分别表示允许相切与禁止相切的集合。",
+      "kind": "derived",
+      "dependencies": [
+        "S1.2",
+        "S1.3",
+        "S1.4",
+        "S1.6"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "geometry",
+      "units": "m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S2.10",
+      "label": "杆身可达性",
+      "layer": "S2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "指定杆姿/击点的杆头、杆身及架杆碰球碰库与姿态限制。",
+      "kind": "derived",
+      "dependencies": [
+        "S1.2",
+        "S1.3",
+        "S1.4",
+        "S1.8"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "fact_relation",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S2.11",
+      "label": "裕量与敏感度",
+      "layer": "S2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "接触、通道和角域对坐标/尺寸误差的安全裕量。",
+      "kind": "derived",
+      "dependencies": [
+        "S2.1",
+        "S2.2",
+        "S2.4",
+        "S2.5",
+        "S2.7",
+        "U1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "fact_relation",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S3.1",
+      "label": "直击联合候选",
+      "layer": "S3",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "源球可达接触集合与目标入袋要求集合求交；同一解检查两段通道与入射兼容。",
+      "kind": "derived",
+      "dependencies": [
+        "S2.4",
+        "S2.5",
+        "S2.7",
+        "S2.8"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "candidate_set",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::geometry"
+        ],
+        "note": "geometric_centerline_only候选，不代表真实袋口接受或成功入袋。"
+      }
+    },
+    {
+      "id": "S3.2",
+      "label": "多球联合路线",
+      "layer": "S3",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "传球/借球的多段路径与兼容接触点集合；不能拼接互不兼容的局部解。",
+      "kind": "derived",
+      "dependencies": [
+        "S2.4",
+        "S2.5",
+        "S2.8"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "candidate_set",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S3.3",
+      "label": "翻袋与解球路线",
+      "layer": "S3",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "明确反射假设与最大接触次数下的碰库候选；实际旋转与反弹属于预测层。",
+      "kind": "derived",
+      "dependencies": [
+        "S2.4",
+        "S2.5",
+        "S2.7",
+        "S1.7"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "candidate_set",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S3.4",
+      "label": "球簇和阻挡图",
+      "layer": "S3",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "接触链、狭窄通道、球簇结构及阻挡关系，不直接等于策略好坏。",
+      "kind": "derived",
+      "dependencies": [
+        "S2.1",
+        "S2.2",
+        "S2.4",
+        "S2.5"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "graph",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S3.5",
+      "label": "置球位置与路线联合域",
+      "layer": "S3",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "一片几何可置球域中能直击/形成进攻的位置子集；规则权限稍后求交。",
+      "kind": "derived",
+      "dependencies": [
+        "S2.4",
+        "S2.5",
+        "S2.7",
+        "S2.9"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "geometry",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S3.6",
+      "label": "复位几何备选",
+      "layer": "S3",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "点位受阻时的其他空点或纵轴最近位置候选，规则层决定优先级及接触许可。",
+      "kind": "derived",
+      "dependencies": [
+        "S2.1",
+        "S2.2",
+        "S2.3",
+        "S2.9"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "candidate_set",
+      "units": "m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S4.1",
+      "label": "全台机会图",
+      "layer": "S4",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "批量汇总球/袋/路线候选的可达图；注明聚合域及空集合行为。",
+      "kind": "derived",
+      "dependencies": [
+        "S3.1",
+        "S3.2",
+        "S3.3",
+        "S3.4"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "graph",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S4.2",
+      "label": "稳健几何候选",
+      "layer": "S4",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "在指定位置和尺寸误差集合下仍可行的路线。",
+      "kind": "derived",
+      "dependencies": [
+        "S3.1",
+        "S3.2",
+        "S3.3",
+        "S2.11",
+        "U1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "candidate_set",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "S4.3",
+      "label": "布局反事实敏感度",
+      "layer": "S4",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "比较指定几何位移前后的S2/S3，说明哪些通道释放；不是预测真实散球。",
+      "kind": "derived",
+      "dependencies": [
+        "S3.1",
+        "S3.4"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "mapping",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "D1.1",
+      "label": "完整运动状态轨迹",
+      "layer": "D1",
+      "source": "观测/模拟器/裁判提供的实际证据，不能用预测代替。",
+      "definition": "各球三维位置、速度、角速度和必要姿态随时间；球心轨迹不能反推出自转。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "trajectory",
+      "units": "s,m,m/s,rad/s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "external",
+        "code_refs": [],
+        "note": "需要外部观测/模拟器/裁判提供；CASP未接入完整来源。"
+      }
+    },
+    {
+      "id": "D1.2",
+      "label": "原子接触记录",
+      "layer": "D1",
+      "source": "观测/模拟器/裁判提供的实际证据，不能用预测代替。",
+      "definition": "实体ID、起止时刻、位置、法线、前后运动及可用时的冲量。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "event_stream",
+      "units": "s,m,N*s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "外部event_log的若干类型，无接触持续区间/冲量。"
+      }
+    },
+    {
+      "id": "D1.3",
+      "label": "杆头与器材轨迹",
+      "layer": "D1",
+      "source": "观测/模拟器/裁判提供的实际证据，不能用预测代替。",
+      "definition": "杆头/杆身/架杆及相关人体部位的运动和接触区间。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "trajectory",
+      "units": "s,m,m/s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "external",
+        "code_refs": [],
+        "note": "需要外部观测/模拟器/裁判提供；CASP未接入完整来源。"
+      }
+    },
+    {
+      "id": "D1.4",
+      "label": "边界原子事件",
+      "layer": "D1",
+      "source": "观测/模拟器/裁判提供的实际证据，不能用预测代替。",
+      "definition": "跨线、腾空、落台、进袋口、返台、接触台外物体及停止/再运动事件。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "event_stream",
+      "units": "s,m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "仅入袋/离台等部分原子事件，不接入轨迹传感。"
+      }
+    },
+    {
+      "id": "D1.5",
+      "label": "时间窗与快照证据",
+      "layer": "D1",
+      "source": "观测/模拟器/裁判提供的实际证据，不能用预测代替。",
+      "definition": "杆前、首次杆头接触、运动结束及后续自行落袋窗口；保留原始停球快照。",
+      "kind": "root",
+      "dependencies": [],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "s,m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "external",
+        "code_refs": [],
+        "note": "需要外部观测/模拟器/裁判提供；CASP未接入完整来源。"
+      }
+    },
+    {
+      "id": "D2.1",
+      "label": "首次新碰球集合",
+      "layer": "D2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "母球首次新目标接触、同时候选和先后未知；杆前贴球需单独处理。",
+      "kind": "derived",
+      "dependencies": [
+        "D1.2",
+        "D1.3",
+        "S2.2",
+        "H1",
+        "U1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "id_set",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "时间差≤1e-6秒合并首碰，无时间区间未知模型。"
+      }
+    },
+    {
+      "id": "D2.2",
+      "label": "逐球触库过程",
+      "layer": "D2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "球与哪条库、何时接触、是否原本贴库、离库后是否返回。",
+      "kind": "derived",
+      "dependencies": [
+        "D1.2",
+        "S2.2",
+        "S1.4"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "event_stream",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "球触库事件和去重球ID，无库ID、贴库离返语义。"
+      }
+    },
+    {
+      "id": "D2.3",
+      "label": "物理入袋过程",
+      "layer": "D2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "进入哪袋、停袋内、弹回、支撑或延迟落袋；未得出规则上的合法进球。",
+      "kind": "derived",
+      "dependencies": [
+        "D1.1",
+        "D1.2",
+        "D1.4",
+        "S1.5"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "event_stream",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "汇总给定ball_pocket，无弹回/支撑/延迟过程。"
+      }
+    },
+    {
+      "id": "D2.4",
+      "label": "腾空越界及回台过程",
+      "layer": "D2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "离地、越球、碰库顶/外物、回落及最终位置；不能一离地就判非法跳球。",
+      "kind": "derived",
+      "dependencies": [
+        "D1.1",
+        "D1.2",
+        "D1.4",
+        "S1.4"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "event_stream",
+      "units": "s,m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "仅存在离台事件标志，无三维腾空越球过程。"
+      }
+    },
+    {
+      "id": "D2.5",
+      "label": "跨线过程",
+      "layer": "D2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "每球越过标线的时刻、方向、次数和球心/球体判据。",
+      "kind": "derived",
+      "dependencies": [
+        "D1.1",
+        "D1.4",
+        "S1.6"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "event_stream",
+      "units": "s,m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "D2.6",
+      "label": "杆头接触模式",
+      "layer": "D2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "接触段数、持续时间、分离后再接触、与球碰球的重叠。",
+      "kind": "derived",
+      "dependencies": [
+        "D1.2",
+        "D1.3"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "temporal_pattern",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "D2.7",
+      "label": "静止与击球当刻运动",
+      "layer": "D2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "平移和旋转停止时刻，以及击杆时是否仍有球在运动。",
+      "kind": "derived",
+      "dependencies": [
+        "D1.1",
+        "D1.3",
+        "D1.5"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "temporal_pattern",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "D2.8",
+      "label": "碰撞传播与外力图",
+      "layer": "D2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "可确认的撞击因果链及外力介入点；不能从时间相近唯一推因果。",
+      "kind": "derived",
+      "dependencies": [
+        "D1.1",
+        "D1.2",
+        "E3"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "graph",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "D2.9",
+      "label": "杆前杆后变化",
+      "layer": "D2",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "球位、接触关系和位置状态变化；未执行行政复位前单独保留。",
+      "kind": "derived",
+      "dependencies": [
+        "D1.5",
+        "H1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "D3.1",
+      "label": "首碰后触库入袋模式",
+      "layer": "D3",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "相对首次目标球接触的碰库和入袋时序；不直接等于碰库义务满足。",
+      "kind": "derived",
+      "dependencies": [
+        "D2.1",
+        "D2.2",
+        "D2.3"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "temporal_pattern",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "仅标量时间下首碰后触库布尔值。"
+      }
+    },
+    {
+      "id": "D3.2",
+      "label": "去重数量与窗口模式",
+      "layer": "D3",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "不同球碰库、不同库、触库次数、跨线球和入袋球分别计数。",
+      "kind": "derived",
+      "dependencies": [
+        "D2.2",
+        "D2.3",
+        "D2.5"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "numeric",
+      "units": "count,s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "仅不同触库球集合等少量统计，无跨线窗口计数。"
+      }
+    },
+    {
+      "id": "D3.3",
+      "label": "同杆组合事件",
+      "layer": "D3",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "制胜球与最后组球同杆、目标与母球同杆落袋/离台等组合事实。",
+      "kind": "derived",
+      "dependencies": [
+        "D2.3",
+        "D2.4",
+        "D2.9",
+        "H1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "temporal_pattern",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "D3.4",
+      "label": "机械违规候选证据",
+      "layer": "D3",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "连击、持续推送、铲起、跳越的机械证据；合法例外由规则决定。",
+      "kind": "derived",
+      "dependencies": [
+        "D2.4",
+        "D2.6",
+        "D2.7",
+        "D1.3"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "temporal_pattern",
+      "units": "s,m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "D3.5",
+      "label": "延迟与返台完整模式",
+      "layer": "D3",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "静止后自行掉袋、袋内返台、外物使球回台等过程与记录覆盖度。",
+      "kind": "derived",
+      "dependencies": [
+        "D2.3",
+        "D2.4",
+        "D2.7",
+        "D1.5",
+        "U3"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "temporal_pattern",
+      "units": "s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "C1",
+      "label": "本杆规则合同",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "允许首碰、可进球、分值、复位角色和正式宣告要求分别计算；上下文绑定版本和阶段。",
+      "kind": "derived",
+      "dependencies": [
+        "R1",
+        "R2",
+        "H1",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "A2",
+        "E1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "policy",
+      "units": "points",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::legal_target"
+        ],
+        "note": "legal_initial_target为普通情形初筛，不是正式击球上下文。"
+      }
+    },
+    {
+      "id": "C2",
+      "label": "规则空间谓词与置球域",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "合法放球域、斯诺克/有效障碍球、D区全域检查；障碍集合按规则选择。",
+      "kind": "derived",
+      "dependencies": [
+        "S2.3",
+        "S2.5",
+        "S2.6",
+        "S2.9",
+        "S3.5",
+        "R2",
+        "H5",
+        "H6",
+        "E1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "geometry",
+      "units": "m,rad",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "C3",
+      "label": "首碰或击中义务",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "首碰集合、同时首碰策略及贴球脱离例外是否满足。",
+      "kind": "derived",
+      "dependencies": [
+        "D2.1",
+        "D2.6",
+        "S2.2",
+        "C1",
+        "R2",
+        "E1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "result",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "普通杆部分首碰判断，无完整同时首碰/贴球例外。"
+      }
+    },
+    {
+      "id": "C4",
+      "label": "碰库义务",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "首碰后事件、原本贴库/宣告贴库、离库再碰及该模式的豁免。",
+      "kind": "derived",
+      "dependencies": [
+        "D2.2",
+        "D3.1",
+        "S2.2",
+        "C1",
+        "R2",
+        "E1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "result",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "普通杆基本库/袋判断，不含贴库与各项豁免。"
+      }
+    },
+    {
+      "id": "C5",
+      "label": "开球合规",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "摆球、放球、不同球碰库/跨线、入袋及开球违例与犯规的不同分支。",
+      "kind": "derived",
+      "dependencies": [
+        "S2.2",
+        "S2.3",
+        "S2.9",
+        "D3.2",
+        "H3",
+        "R2",
+        "A2"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "result",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "C6",
+      "label": "规则入袋离台及进球效力",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "物理过程、返台/自行落袋、宣告、阶段与规则共同决定入袋和合法进球。",
+      "kind": "derived",
+      "dependencies": [
+        "D2.3",
+        "D2.4",
+        "D3.5",
+        "C1",
+        "R2",
+        "H1",
+        "A2",
+        "E2"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "result",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "只消费已给定事件，不实施完整规则入袋判定。"
+      }
+    },
+    {
+      "id": "C7",
+      "label": "击球及外部行为合法性",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "连击推杆跳球、球未停稳、器材人体、计时与责任主体。",
+      "kind": "derived",
+      "dependencies": [
+        "D3.4",
+        "D2.7",
+        "A1",
+        "E3",
+        "H10",
+        "R2",
+        "R3"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "result",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "C8",
+      "label": "违规聚合和计分",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "全部违规、罚分聚合/优先级、球分与有效处罚，不能简单累加所有犯规。",
+      "kind": "derived",
+      "dependencies": [
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C1",
+        "H2",
+        "H7",
+        "R2",
+        "E2"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "score",
+      "units": "points",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "partial",
+        "code_refs": [
+          "src/core.cpp::summarize_events"
+        ],
+        "note": "仅preliminary_verdict，is_complete_referee=false，不计算完整得分和处罚。"
+      }
+    },
+    {
+      "id": "C9",
+      "label": "剩余得分与需罚分状态",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "按当前红彩阶段、待彩球机会和自由球状态计算剩余可得分和比分关系。",
+      "kind": "derived",
+      "dependencies": [
+        "H1",
+        "H2",
+        "H5",
+        "H6",
+        "C1",
+        "R2"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "score",
+      "units": "points",
+      "games": [
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "C10",
+      "label": "复位操作计划",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "哪些球、按何顺序、放在哪里及允许接触关系。",
+      "kind": "derived",
+      "dependencies": [
+        "C6",
+        "C8",
+        "S3.6",
+        "H9",
+        "R2",
+        "E2"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "administrative_action",
+      "units": "m",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "C11",
+      "label": "回合与选择权转移",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "谁继续/换手、谁选择接打/交回/重打，未选择时保持等待。",
+      "kind": "derived",
+      "dependencies": [
+        "C1",
+        "C5",
+        "C6",
+        "C8",
+        "H3",
+        "H6",
+        "R2",
+        "A3"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "choice_set",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "C12",
+      "label": "局场终结与附加阶段",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "赢局输局、平分、重置黑球、僵局、行为判罚和比赛结束。",
+      "kind": "derived",
+      "dependencies": [
+        "C8",
+        "C9",
+        "C11",
+        "H2",
+        "H5",
+        "H7",
+        "R2",
+        "E2"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "result",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "C13",
+      "label": "下一杆权威状态",
+      "layer": "C",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "实际复位、选择、裁判确认后生成下一杆物理/比赛状态；原始停球不直接等于它。",
+      "kind": "derived",
+      "dependencies": [
+        "C10",
+        "C11",
+        "C12",
+        "E4",
+        "A3"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "state",
+      "units": "none",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "P1",
+      "label": "指定动作运动预测",
+      "layer": "P",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "对候选动作和模型误差进行反事实模拟；不是实际D证据。",
+      "kind": "derived",
+      "dependencies": [
+        "S1.2",
+        "S1.3",
+        "S1.4",
+        "S1.5",
+        "S1.7",
+        "S1.8",
+        "A1",
+        "U1",
+        "U2"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "trajectory",
+      "units": "s,m,m/s,rad/s",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "P2",
+      "label": "预测事件与落位分布",
+      "layer": "P",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "将预测轨迹转换为首碰、碰库、入袋、母球位置和散球的预测分布。",
+      "kind": "derived",
+      "dependencies": [
+        "P1"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "distribution",
+      "units": "model_specific",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "P3",
+      "label": "预测规则后果",
+      "layer": "P",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "预测事件经过同一规则语义计算得分、犯规、复位、权限与终局概率；未知裁判决定须条件化。",
+      "kind": "derived",
+      "dependencies": [
+        "P2",
+        "R2",
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "H7",
+        "A2"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "distribution",
+      "units": "points,probability",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "P4",
+      "label": "后续与对手价值",
+      "layer": "P",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "连续进攻、防守、失误后对手机会及多杆价值；预测模型/对手假设须显式说明。",
+      "kind": "derived",
+      "dependencies": [
+        "P3",
+        "S4.1",
+        "U2"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "distribution",
+      "units": "probability",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    },
+    {
+      "id": "P5",
+      "label": "预算约束动作与信息选择",
+      "layer": "P",
+      "source": "由当前步dependencies计算；查询的实体ID/方向等为函数参数。",
+      "definition": "比较收益、最坏后果、稳健性、token/查询/计算/用时成本；不把语言模型作用预设为正。",
+      "kind": "derived",
+      "dependencies": [
+        "P3",
+        "P4",
+        "H10",
+        "U3"
+      ],
+      "temporal_dependencies": [],
+      "context_dependencies": [],
+      "data_type": "candidate_set",
+      "units": "s,tokens,queries",
+      "games": [
+        "nine_ball",
+        "chinese_eight_ball",
+        "snooker"
+      ],
+      "coverage": {
+        "status": "planned",
+        "code_refs": [],
+        "note": "尚未实现；协议参考中的字段不能当成CASP能力。"
+      }
+    }
+  ]
+}

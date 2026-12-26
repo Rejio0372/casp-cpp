@@ -1,0 +1,315 @@
+{
+  "protocol": "billiards/1.0",
+  "type": "observation",
+  "session_id": "session-demo-nine",
+  "message_id": "m-observation-42",
+  "payload": {
+    "state_rev": 42,
+    "snapshot_id": "snapshot-42",
+    "decision_id": "decision-42",
+    "actor_id": "p1",
+    "phase": "awaiting_stroke",
+    "allowed_actions": [
+      "stroke"
+    ],
+    "balls_complete": true,
+    "balls": [
+      {
+        "ball_id": "cue",
+        "location": "on_table",
+        "position_m": {
+          "status": "known",
+          "value": [
+            0.4,
+            0.7,
+            0.028575
+          ]
+        },
+        "linear_velocity_mps": {
+          "status": "known",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "angular_velocity_radps": {
+          "status": "known",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reason_code": "in_play"
+      },
+      {
+        "ball_id": "b1",
+        "location": "pocketed",
+        "position_m": {
+          "status": "not_applicable",
+          "reason": "pocketed; not tracked below cloth"
+        },
+        "linear_velocity_mps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "angular_velocity_radps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "reason_code": "previous_legal_pot"
+      },
+      {
+        "ball_id": "b2",
+        "location": "pocketed",
+        "position_m": {
+          "status": "not_applicable",
+          "reason": "pocketed; not tracked below cloth"
+        },
+        "linear_velocity_mps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "angular_velocity_radps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "reason_code": "previous_legal_pot"
+      },
+      {
+        "ball_id": "b3",
+        "location": "on_table",
+        "position_m": {
+          "status": "known",
+          "value": [
+            0.8,
+            1.1,
+            0.028575
+          ]
+        },
+        "linear_velocity_mps": {
+          "status": "known",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "angular_velocity_radps": {
+          "status": "known",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reason_code": "in_play"
+      },
+      {
+        "ball_id": "b4",
+        "location": "pocketed",
+        "position_m": {
+          "status": "not_applicable",
+          "reason": "pocketed; not tracked below cloth"
+        },
+        "linear_velocity_mps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "angular_velocity_radps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "reason_code": "previous_legal_pot"
+      },
+      {
+        "ball_id": "b5",
+        "location": "pocketed",
+        "position_m": {
+          "status": "not_applicable",
+          "reason": "pocketed; not tracked below cloth"
+        },
+        "linear_velocity_mps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "angular_velocity_radps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "reason_code": "previous_legal_pot"
+      },
+      {
+        "ball_id": "b6",
+        "location": "pocketed",
+        "position_m": {
+          "status": "not_applicable",
+          "reason": "pocketed; not tracked below cloth"
+        },
+        "linear_velocity_mps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "angular_velocity_radps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "reason_code": "previous_legal_pot"
+      },
+      {
+        "ball_id": "b7",
+        "location": "on_table",
+        "position_m": {
+          "status": "known",
+          "value": [
+            1,
+            1.8,
+            0.028575
+          ]
+        },
+        "linear_velocity_mps": {
+          "status": "known",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "angular_velocity_radps": {
+          "status": "known",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reason_code": "in_play"
+      },
+      {
+        "ball_id": "b8",
+        "location": "pocketed",
+        "position_m": {
+          "status": "not_applicable",
+          "reason": "pocketed; not tracked below cloth"
+        },
+        "linear_velocity_mps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "angular_velocity_radps": {
+          "status": "not_applicable",
+          "reason": "not in active motion model"
+        },
+        "reason_code": "previous_legal_pot"
+      },
+      {
+        "ball_id": "b9",
+        "location": "on_table",
+        "position_m": {
+          "status": "known",
+          "value": [
+            0.3,
+            2,
+            0.028575
+          ]
+        },
+        "linear_velocity_mps": {
+          "status": "known",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "angular_velocity_radps": {
+          "status": "known",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        "reason_code": "in_play"
+      }
+    ],
+    "match": {
+      "match_id": "match-1",
+      "frame_id": "rack-4",
+      "striker_id": "p1",
+      "scores": {
+        "p1": 2,
+        "p2": 1
+      },
+      "break_score": 0
+    },
+    "rule_state": {
+      "game": "nine_ball",
+      "lowest_on_table_ball_id": "b3",
+      "push_out_window": "unavailable",
+      "tracks": []
+    },
+    "legal": {
+      "status": "ready",
+      "contexts": [
+        {
+          "context_id": "ctx-normal-42",
+          "mode": "ordinary",
+          "declarations": [],
+          "first_contact": {
+            "requirement": "required",
+            "allowed_ball_ids": [
+              "b3"
+            ],
+            "simultaneous_policy_ref": "first-contact-nine",
+            "touching_credit_ball_ids": []
+          },
+          "rail_requirement_policy_ref": "ordinary-rail",
+          "ball_roles": [
+            {
+              "ball_id": "b3",
+              "pot_role": "permitted",
+              "effective_points": null,
+              "if_potted_policy_ref": "remain-pocketed"
+            },
+            {
+              "ball_id": "b7",
+              "pot_role": "permitted",
+              "effective_points": null,
+              "if_potted_policy_ref": "remain-pocketed"
+            },
+            {
+              "ball_id": "b9",
+              "pot_role": "permitted",
+              "effective_points": null,
+              "if_potted_policy_ref": "nine-respot"
+            }
+          ],
+          "called_shot": {
+            "policy": "none",
+            "eligible_ball_ids": []
+          },
+          "placement_permission_id": null,
+          "rule_refs": [
+            "WPA:5.5",
+            "WPA:5.7"
+          ]
+        }
+      ],
+      "placement_permissions": []
+    },
+    "options": [],
+    "pending_tasks": [],
+    "history": {
+      "cursor": "history-41",
+      "last_shot_report_id": null
+    },
+    "clock": {
+      "status": "disabled",
+      "clock_id": null,
+      "server_now_utc": "2026-10-17T04:00:00Z",
+      "deadline_utc": null,
+      "remaining_s": null
+    }
+  }
+}

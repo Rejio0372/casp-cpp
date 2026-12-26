@@ -1,0 +1,250 @@
+{
+  "protocol": "billiards/1.0",
+  "type": "session",
+  "session_id": "session-demo-nine",
+  "message_id": "m-session",
+  "payload": {
+    "role": "player",
+    "player_id": "p1",
+    "players": [
+      "p1",
+      "p2"
+    ],
+    "game": "nine_ball",
+    "units": {
+      "length": "m",
+      "time": "s",
+      "mass": "kg",
+      "angle": "rad"
+    },
+    "frame": {
+      "frame_id": "table-frame-v1",
+      "origin": "head-left virtual cushion-nose intersection",
+      "x_positive": "across the width toward head-right",
+      "y_positive": "toward foot end",
+      "z_positive": "up",
+      "z_zero": "cloth_surface"
+    },
+    "assets": [
+      {
+        "asset_id": "rules-demo-nine-v1",
+        "kind": "rules",
+        "schema_id": "urn:billiards:demo:rules:1",
+        "sha256": "0bcc15e480e55f75e3b08b106487e34737b2774d3aed07aaf84b78f683741225",
+        "content": {
+          "ruleset_id": "wpa-nine-2025-09-15",
+          "authority": "WPA",
+          "source": "https://wpapool.com/wp-content/uploads/2026/01/2026.01.02-WPA-Rules.pdf",
+          "purpose": "Wire-format fixture; not a certified rules implementation.",
+          "policy_refs": [
+            "first-contact-nine",
+            "ordinary-rail",
+            "nine-respot",
+            "remain-pocketed"
+          ]
+        }
+      },
+      {
+        "asset_id": "table-demo-v1",
+        "kind": "table",
+        "schema_id": "urn:billiards:demo:table:1",
+        "sha256": "d666ad3d6cf841061dab715f04559b81fa8978db7df1690f09e542e127314ea1",
+        "content": {
+          "geometry_model": "ideal_rectangular_demo",
+          "width_m": 1.27,
+          "length_m": 2.54,
+          "surface_z_m": 0,
+          "pockets": [
+            {
+              "pocket_id": "head-left",
+              "centre_m": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "pocket_id": "head-right",
+              "centre_m": [
+                1.27,
+                0,
+                0
+              ]
+            },
+            {
+              "pocket_id": "side-left",
+              "centre_m": [
+                0,
+                1.27,
+                0
+              ]
+            },
+            {
+              "pocket_id": "side-right",
+              "centre_m": [
+                1.27,
+                1.27,
+                0
+              ]
+            },
+            {
+              "pocket_id": "foot-left",
+              "centre_m": [
+                0,
+                2.54,
+                0
+              ]
+            },
+            {
+              "pocket_id": "foot-right",
+              "centre_m": [
+                1.27,
+                2.54,
+                0
+              ]
+            }
+          ],
+          "note": "Simplified fixture. Production assets must provide the complete model-specific geometry contract."
+        }
+      },
+      {
+        "asset_id": "physics-demo-v1",
+        "kind": "physics",
+        "schema_id": "urn:billiards:demo:physics:1",
+        "sha256": "e122c3e634b1604ebe74ef9b3969680593222abc0b4f0589d27bd74ad0a52fb9",
+        "content": {
+          "model_id": "example-spheres-not-a-simulator",
+          "gravity_mps2": 9.80665,
+          "cloth_sliding_friction": 0.2,
+          "cloth_rolling_friction": 0.01,
+          "ball_restitution": 0.95,
+          "cushion_restitution": 0.8,
+          "note": "Illustrative parameters only; these do not define a complete physical simulator."
+        }
+      },
+      {
+        "asset_id": "actuator-demo-v1",
+        "kind": "actuator",
+        "schema_id": "urn:billiards:demo:actuator:1",
+        "sha256": "15537b90cb0702a46c6889102d5f86fb8bbb81c75488f2994e7bced471a580e4",
+        "content": {
+          "model_id": "cue_tip_speed_v1",
+          "cues": [
+            {
+              "cue_id": "play",
+              "speed_range_mps": [
+                0.1,
+                8.0
+              ],
+              "elevation_range_rad": [
+                0,
+                1.3
+              ],
+              "tip_radius_max": 0.85
+            }
+          ],
+          "tip_frame": "v is projected world +Z perpendicular to cue velocity; u = velocity_hat cross v; u,v use ball-radius units",
+          "unmodelled_external_fouls": [
+            "body_touch",
+            "feet_off_floor"
+          ]
+        }
+      }
+    ],
+    "ball_catalogue": [
+      {
+        "ball_id": "cue",
+        "category": "cue",
+        "label": "白球",
+        "number": null,
+        "radius_m": 0.028575,
+        "mass_kg": 0.17
+      },
+      {
+        "ball_id": "b1",
+        "category": "numbered",
+        "label": "1",
+        "number": 1,
+        "radius_m": 0.028575,
+        "mass_kg": 0.17
+      },
+      {
+        "ball_id": "b2",
+        "category": "numbered",
+        "label": "2",
+        "number": 2,
+        "radius_m": 0.028575,
+        "mass_kg": 0.17
+      },
+      {
+        "ball_id": "b3",
+        "category": "numbered",
+        "label": "3",
+        "number": 3,
+        "radius_m": 0.028575,
+        "mass_kg": 0.17
+      },
+      {
+        "ball_id": "b4",
+        "category": "numbered",
+        "label": "4",
+        "number": 4,
+        "radius_m": 0.028575,
+        "mass_kg": 0.17
+      },
+      {
+        "ball_id": "b5",
+        "category": "numbered",
+        "label": "5",
+        "number": 5,
+        "radius_m": 0.028575,
+        "mass_kg": 0.17
+      },
+      {
+        "ball_id": "b6",
+        "category": "numbered",
+        "label": "6",
+        "number": 6,
+        "radius_m": 0.028575,
+        "mass_kg": 0.17
+      },
+      {
+        "ball_id": "b7",
+        "category": "numbered",
+        "label": "7",
+        "number": 7,
+        "radius_m": 0.028575,
+        "mass_kg": 0.17
+      },
+      {
+        "ball_id": "b8",
+        "category": "numbered",
+        "label": "8",
+        "number": 8,
+        "radius_m": 0.028575,
+        "mass_kg": 0.17
+      },
+      {
+        "ball_id": "b9",
+        "category": "numbered",
+        "label": "9",
+        "number": 9,
+        "radius_m": 0.028575,
+        "mass_kg": 0.17
+      }
+    ],
+    "capabilities": {
+      "queries": [
+        "snapshot",
+        "action_status"
+      ],
+      "observation": "exact",
+      "execution": "cue_tip_speed_v1",
+      "max_queries_per_decision": 4,
+      "environment_guarantees": [
+        "body_touch_impossible",
+        "foot_rule_satisfied"
+      ]
+    }
+  }
+}

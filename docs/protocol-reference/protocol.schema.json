@@ -1,0 +1,2108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:billiards:protocol:1.0",
+  "title": "Billiards player handoff protocol 1.0",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "billiards/1.0"
+        },
+        "type": {
+          "const": "session"
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "payload": {
+          "$ref": "#/$defs/session"
+        }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "session_id",
+        "message_id",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "billiards/1.0"
+        },
+        "type": {
+          "const": "observation"
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "payload": {
+          "$ref": "#/$defs/observation"
+        }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "session_id",
+        "message_id",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "billiards/1.0"
+        },
+        "type": {
+          "const": "command"
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "payload": {
+          "$ref": "#/$defs/command"
+        }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "session_id",
+        "message_id",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "billiards/1.0"
+        },
+        "type": {
+          "const": "receipt"
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "payload": {
+          "$ref": "#/$defs/receipt"
+        }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "session_id",
+        "message_id",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "billiards/1.0"
+        },
+        "type": {
+          "const": "shot_report"
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "payload": {
+          "$ref": "#/$defs/shot_report"
+        }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "session_id",
+        "message_id",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "billiards/1.0"
+        },
+        "type": {
+          "const": "query"
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "payload": {
+          "$ref": "#/$defs/query"
+        }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "session_id",
+        "message_id",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "billiards/1.0"
+        },
+        "type": {
+          "const": "query_result"
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "payload": {
+          "$ref": "#/$defs/query_result"
+        }
+      },
+      "required": [
+        "protocol",
+        "type",
+        "session_id",
+        "message_id",
+        "payload"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "vector_fact": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "known"
+            },
+            "value": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "error_bound": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "status",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "unknown",
+                "pending",
+                "not_applicable"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "bool_fact": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "known"
+            },
+            "value": {
+              "type": "boolean"
+            },
+            "error_bound": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "status",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "unknown",
+                "pending",
+                "not_applicable"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "kind": {
+          "enum": [
+            "rules",
+            "table",
+            "physics",
+            "actuator"
+          ]
+        },
+        "schema_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "asset_id",
+        "kind",
+        "schema_id",
+        "sha256",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "ball_definition": {
+      "type": "object",
+      "properties": {
+        "ball_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "enum": [
+            "cue",
+            "numbered",
+            "red",
+            "colour"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "number": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "radius_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "mass_kg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "ball_id",
+        "category",
+        "label",
+        "number",
+        "radius_m",
+        "mass_kg"
+      ],
+      "additionalProperties": false
+    },
+    "ball_state": {
+      "type": "object",
+      "properties": {
+        "ball_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "location": {
+          "enum": [
+            "on_table",
+            "pocketed",
+            "off_table",
+            "in_hand",
+            "temporarily_removed",
+            "awaiting_respot",
+            "removed",
+            "unknown"
+          ]
+        },
+        "position_m": {
+          "$ref": "#/$defs/vector_fact"
+        },
+        "linear_velocity_mps": {
+          "$ref": "#/$defs/vector_fact"
+        },
+        "angular_velocity_radps": {
+          "$ref": "#/$defs/vector_fact"
+        },
+        "reason_code": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ball_id",
+        "location",
+        "position_m",
+        "linear_velocity_mps",
+        "angular_velocity_radps",
+        "reason_code"
+      ],
+      "additionalProperties": false
+    },
+    "track": {
+      "type": "object",
+      "properties": {
+        "track_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "policy_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "owner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "scope_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warning_state": {
+          "enum": [
+            "none",
+            "issued",
+            "unknown"
+          ]
+        },
+        "warning_event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "track_id",
+        "policy_ref",
+        "owner_id",
+        "scope_id",
+        "count",
+        "warning_state",
+        "warning_event_id"
+      ],
+      "additionalProperties": false
+    },
+    "nine_state": {
+      "type": "object",
+      "properties": {
+        "game": {
+          "const": "nine_ball"
+        },
+        "lowest_on_table_ball_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "push_out_window": {
+          "enum": [
+            "available",
+            "unavailable",
+            "awaiting_choice"
+          ]
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          }
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Namespaced, negotiated extensions only."
+        }
+      },
+      "required": [
+        "game",
+        "lowest_on_table_ball_id",
+        "push_out_window",
+        "tracks"
+      ],
+      "additionalProperties": false
+    },
+    "eight_state": {
+      "type": "object",
+      "properties": {
+        "game": {
+          "const": "chinese_eight"
+        },
+        "table_open": {
+          "type": "boolean"
+        },
+        "groups": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "solids",
+              "stripes",
+              null
+            ]
+          }
+        },
+        "finish_ball_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "finish_eligibility": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "eligible",
+              "ineligible",
+              "pending"
+            ]
+          }
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          }
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Namespaced, negotiated extensions only."
+        }
+      },
+      "required": [
+        "game",
+        "table_open",
+        "groups",
+        "finish_ball_id",
+        "finish_eligibility",
+        "tracks"
+      ],
+      "additionalProperties": false
+    },
+    "snooker_state": {
+      "type": "object",
+      "properties": {
+        "game": {
+          "const": "snooker"
+        },
+        "stage": {
+          "enum": [
+            "red_on",
+            "colour_after_red",
+            "last_red_colour_pending",
+            "colours_clearance",
+            "final_black",
+            "respotted_black"
+          ]
+        },
+        "ball_on_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "uniqueItems": true
+        },
+        "nominated_ball_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "free_ball_status": {
+          "enum": [
+            "unavailable",
+            "offered",
+            "nominated",
+            "pending"
+          ]
+        },
+        "clearance_next_ball_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "miss_chain": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "reference_snapshot_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "attempt_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "full_ball_condition": {
+                  "$ref": "#/$defs/bool_fact"
+                },
+                "warning_state": {
+                  "enum": [
+                    "none",
+                    "issued",
+                    "unknown"
+                  ]
+                }
+              },
+              "required": [
+                "reference_snapshot_id",
+                "attempt_count",
+                "full_ball_condition",
+                "warning_state"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "tracks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          }
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Namespaced, negotiated extensions only."
+        }
+      },
+      "required": [
+        "game",
+        "stage",
+        "ball_on_ids",
+        "nominated_ball_id",
+        "free_ball_status",
+        "clearance_next_ball_id",
+        "miss_chain",
+        "tracks"
+      ],
+      "additionalProperties": false
+    },
+    "ball_role": {
+      "type": "object",
+      "properties": {
+        "ball_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "pot_role": {
+          "enum": [
+            "permitted",
+            "not_permitted",
+            "conditional",
+            "not_applicable"
+          ]
+        },
+        "effective_points": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "if_potted_policy_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "ball_id",
+        "pot_role",
+        "effective_points",
+        "if_potted_policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "context_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "mode": {
+          "enum": [
+            "ordinary",
+            "push_out",
+            "colour",
+            "free_ball"
+          ]
+        },
+        "declarations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "push_out",
+                  "nominate_colour",
+                  "nominate_free_ball"
+                ]
+              },
+              "ball_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "ball_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "first_contact": {
+          "type": "object",
+          "properties": {
+            "requirement": {
+              "enum": [
+                "required",
+                "waived"
+              ]
+            },
+            "allowed_ball_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "uniqueItems": true
+            },
+            "simultaneous_policy_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "touching_credit_ball_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "requirement",
+            "allowed_ball_ids",
+            "simultaneous_policy_ref",
+            "touching_credit_ball_ids"
+          ],
+          "additionalProperties": false
+        },
+        "rail_requirement_policy_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "ball_roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ball_role"
+          }
+        },
+        "called_shot": {
+          "type": "object",
+          "properties": {
+            "policy": {
+              "enum": [
+                "none",
+                "ball_and_pocket",
+                "pocket_for_fixed_ball"
+              ]
+            },
+            "eligible_ball_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "policy",
+            "eligible_ball_ids"
+          ],
+          "additionalProperties": false
+        },
+        "placement_permission_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rule_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "context_id",
+        "mode",
+        "declarations",
+        "first_contact",
+        "rail_requirement_policy_ref",
+        "ball_roles",
+        "called_shot",
+        "placement_permission_id",
+        "rule_refs"
+      ],
+      "additionalProperties": false
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "option_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "option_id",
+        "kind",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "clock": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "disabled",
+            "running",
+            "paused"
+          ]
+        },
+        "clock_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "server_now_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "deadline_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "remaining_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "status",
+        "clock_id",
+        "server_now_utc",
+        "deadline_utc",
+        "remaining_s"
+      ],
+      "additionalProperties": false
+    },
+    "stroke": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "stroke"
+        },
+        "context_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "placement": {
+          "type": "object",
+          "properties": {
+            "permission_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "position_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "permission_id",
+            "position_m"
+          ],
+          "additionalProperties": false
+        },
+        "called_shot": {
+          "type": "object",
+          "properties": {
+            "ball_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "pocket_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "ball_id",
+            "pocket_id"
+          ],
+          "additionalProperties": false
+        },
+        "cue": {
+          "type": "object",
+          "properties": {
+            "cue_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "azimuth_rad": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 6.283185307179586
+            },
+            "elevation_rad": {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 1.5707963267948966
+            },
+            "speed_mps": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "tip": {
+              "type": "object",
+              "properties": {
+                "u": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "v": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "u",
+                "v"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "cue_id",
+            "azimuth_rad",
+            "elevation_rad",
+            "speed_mps",
+            "tip"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "context_id",
+        "cue"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "uniqueItems": true
+        },
+        "time_interval_s": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "after_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "uniqueItems": true
+        },
+        "certainty": {
+          "enum": [
+            "exact",
+            "uncertain"
+          ]
+        },
+        "data": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_id",
+        "kind",
+        "entity_ids",
+        "time_interval_s",
+        "after_event_ids",
+        "certainty",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "const": "player"
+        },
+        "player_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "players": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "uniqueItems": true
+        },
+        "game": {
+          "enum": [
+            "nine_ball",
+            "chinese_eight",
+            "snooker"
+          ]
+        },
+        "units": {
+          "const": {
+            "length": "m",
+            "time": "s",
+            "mass": "kg",
+            "angle": "rad"
+          }
+        },
+        "frame": {
+          "type": "object",
+          "properties": {
+            "frame_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "origin": {
+              "type": "string"
+            },
+            "x_positive": {
+              "type": "string"
+            },
+            "y_positive": {
+              "type": "string"
+            },
+            "z_positive": {
+              "const": "up"
+            },
+            "z_zero": {
+              "const": "cloth_surface"
+            }
+          },
+          "required": [
+            "frame_id",
+            "origin",
+            "x_positive",
+            "y_positive",
+            "z_positive",
+            "z_zero"
+          ],
+          "additionalProperties": false
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/asset"
+          },
+          "minItems": 4
+        },
+        "ball_catalogue": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ball_definition"
+          },
+          "minItems": 1
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "queries": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "snapshot",
+                  "action_status",
+                  "geometry",
+                  "simulate"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "observation": {
+              "enum": [
+                "exact",
+                "estimated"
+              ]
+            },
+            "execution": {
+              "const": "cue_tip_speed_v1"
+            },
+            "max_queries_per_decision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "environment_guarantees": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "queries",
+            "observation",
+            "execution",
+            "max_queries_per_decision",
+            "environment_guarantees"
+          ],
+          "additionalProperties": false
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Namespaced, negotiated extensions only."
+        }
+      },
+      "required": [
+        "role",
+        "player_id",
+        "players",
+        "game",
+        "units",
+        "frame",
+        "assets",
+        "ball_catalogue",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "state_rev": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "decision_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "awaiting_stroke",
+            "awaiting_choice",
+            "resolving",
+            "awaiting_ruling",
+            "awaiting_respot",
+            "paused",
+            "finished",
+            "reconciling"
+          ]
+        },
+        "allowed_actions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "stroke",
+              "choose",
+              "concede"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "balls_complete": {
+          "const": true
+        },
+        "balls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ball_state"
+          },
+          "minItems": 1
+        },
+        "match": {
+          "type": "object",
+          "properties": {
+            "match_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "frame_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "striker_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "scores": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            "break_score": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "match_id",
+            "frame_id",
+            "striker_id",
+            "scores",
+            "break_score"
+          ],
+          "additionalProperties": false
+        },
+        "rule_state": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nine_state"
+            },
+            {
+              "$ref": "#/$defs/eight_state"
+            },
+            {
+              "$ref": "#/$defs/snooker_state"
+            }
+          ]
+        },
+        "legal": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "ready",
+                "pending",
+                "unknown"
+              ]
+            },
+            "contexts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/context"
+              }
+            },
+            "placement_permissions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "permission_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "cue_ball_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "domain_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "must_place": {
+                    "type": "boolean"
+                  },
+                  "constraint_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "permission_id",
+                  "cue_ball_id",
+                  "domain_ref",
+                  "must_place",
+                  "constraint_refs"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "status",
+            "contexts",
+            "placement_permissions"
+          ],
+          "additionalProperties": false
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        },
+        "pending_tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "task_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "actor_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "blocks_stroke": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "task_id",
+              "kind",
+              "actor_id",
+              "blocks_stroke"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "history": {
+          "type": "object",
+          "properties": {
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "last_shot_report_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "cursor",
+            "last_shot_report_id"
+          ],
+          "additionalProperties": false
+        },
+        "clock": {
+          "$ref": "#/$defs/clock"
+        },
+        "extensions": {
+          "type": "object",
+          "description": "Namespaced, negotiated extensions only."
+        }
+      },
+      "required": [
+        "state_rev",
+        "snapshot_id",
+        "decision_id",
+        "actor_id",
+        "phase",
+        "allowed_actions",
+        "balls_complete",
+        "balls",
+        "match",
+        "rule_state",
+        "legal",
+        "options",
+        "pending_tasks",
+        "history",
+        "clock"
+      ],
+      "additionalProperties": false
+    },
+    "command": {
+      "type": "object",
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "decision_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "expected_state_rev": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "action": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/stroke"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "choose"
+                },
+                "option_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              },
+              "required": [
+                "kind",
+                "option_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "concede"
+                },
+                "option_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              },
+              "required": [
+                "kind",
+                "option_id"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "annotation": {
+          "type": "string",
+          "maxLength": 280
+        }
+      },
+      "required": [
+        "action_id",
+        "decision_id",
+        "expected_state_rev",
+        "actor_id",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "command_message_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "executing",
+            "committed",
+            "rejected",
+            "reconciling"
+          ]
+        },
+        "state_rev": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "result_message_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "error": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "message": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "field"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "action_id",
+        "command_message_id",
+        "status",
+        "state_rev",
+        "result_message_id",
+        "error"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "committed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result_message_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "error": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "accepted",
+                  "executing"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result_message_id": {
+                "type": "null"
+              },
+              "error": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "rejected"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result_message_id": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "shot_report": {
+      "type": "object",
+      "properties": {
+        "action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "pre_state_rev": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "post_state_rev": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "execution": {
+          "type": "object",
+          "properties": {
+            "actual_cue": {
+              "type": "object",
+              "properties": {
+                "cue_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                },
+                "azimuth_rad": {
+                  "type": "number",
+                  "minimum": 0,
+                  "exclusiveMaximum": 6.283185307179586
+                },
+                "elevation_rad": {
+                  "type": "number",
+                  "minimum": 0,
+                  "exclusiveMaximum": 1.5707963267948966
+                },
+                "speed_mps": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "tip": {
+                  "type": "object",
+                  "properties": {
+                    "u": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    },
+                    "v": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "u",
+                    "v"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "cue_id",
+                "azimuth_rad",
+                "elevation_rad",
+                "speed_mps",
+                "tip"
+              ],
+              "additionalProperties": false
+            },
+            "started_at_utc": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "actual_cue",
+            "started_at_utc"
+          ],
+          "additionalProperties": false
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "event_coverage": {
+          "enum": [
+            "rule_relevant_complete",
+            "summary_only"
+          ]
+        },
+        "physical_end_balls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ball_state"
+          }
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "first_contact_ball_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "uniqueItems": true
+            },
+            "pocketed_ball_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "uniqueItems": true
+            },
+            "off_table_ball_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "uniqueItems": true
+            },
+            "rail_after_first_contact": {
+              "$ref": "#/$defs/bool_fact"
+            }
+          },
+          "required": [
+            "first_contact_ball_ids",
+            "pocketed_ball_ids",
+            "off_table_ball_ids",
+            "rail_after_first_contact"
+          ],
+          "additionalProperties": false
+        },
+        "ruling": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "final",
+                "pending"
+              ]
+            },
+            "fouls": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "rule_ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "evidence_event_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    },
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "code",
+                  "rule_ref",
+                  "evidence_event_ids"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "score_delta": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            "outcome": {
+              "enum": [
+                "continue",
+                "change_turn",
+                "await_choice",
+                "frame_end",
+                "pending"
+              ]
+            },
+            "administrative_operations": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "required": [
+            "status",
+            "fouls",
+            "score_delta",
+            "outcome",
+            "administrative_operations"
+          ],
+          "additionalProperties": false
+        },
+        "next_observation_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "action_id",
+        "pre_state_rev",
+        "post_state_rev",
+        "execution",
+        "events",
+        "event_coverage",
+        "physical_end_balls",
+        "summary",
+        "ruling",
+        "next_observation_id"
+      ],
+      "additionalProperties": false
+    },
+    "query": {
+      "type": "object",
+      "properties": {
+        "query_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "at_state_rev": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "query": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "snapshot"
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "action_status"
+                },
+                "action_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160
+                }
+              },
+              "required": [
+                "kind",
+                "action_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "geometry",
+                    "simulate"
+                  ]
+                },
+                "arguments": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "kind",
+                "arguments"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "query_id",
+        "at_state_rev",
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "query_result": {
+      "type": "object",
+      "properties": {
+        "query_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "at_state_rev": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "rejected"
+          ]
+        },
+        "result": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "query_id",
+        "at_state_rev",
+        "status",
+        "result",
+        "error_code"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
